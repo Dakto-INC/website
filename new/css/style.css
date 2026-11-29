@@ -753,3 +753,108 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* Old menu support.
+   Until the server uses /new/nav.html for these pages, the old /nav.html
+   (and the old /css/style.css) still get added. These rules lay that old menu
+   out neatly too: one straight row, arrows inline, no double padding.
+   They do nothing once the new menu is in use. */
+.dki-nav {
+  height: auto;
+  margin-bottom: 0;
+  line-height: 1.4;
+  justify-content: space-between;
+  font-size: 0.95rem !important;
+}
+
+.dki-nav > ul:not(.dki-nav-menu) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.15rem;
+}
+
+.dki-nav > ul:not(.dki-nav-menu) > li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  width: auto;
+}
+
+.dki-nav div.dki-nav-clickbox {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 0.5rem 0 0;
+}
+
+.dki-nav div.dki-nav-clickbox > a {
+  padding: 0.55rem 0.3rem 0.55rem 0.75rem;
+  background: none;
+}
+
+/* The old menu's arrow drawing doesn't scale well, so hide it and draw a
+   simple chevron instead (same look as the new menu). */
+.dki-nav div.dki-nav-clickbox .dki-nav-arrow {
+  display: none;
+}
+
+.dki-nav div.dki-nav-clickbox::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.42em;
+  height: 0.42em;
+  margin: -0.25em 0.2rem 0 0.1rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.dki-nav .open > div.dki-nav-clickbox::after {
+  margin-top: 0.25em;
+  transform: rotate(-135deg);
+}
+
+.dki-nav div#theme-toggle {
+  display: flex;
+}
+
+.dki-nav ul ul {
+  margin-top: 0;
+}
+
+.dki-nav ul ul li {
+  width: auto;
+}
+
+@media (max-width: 64em) {
+  .dki-nav > ul:not(.dki-nav-menu) {
+    flex-basis: 100%;
+    flex-direction: row;
+    justify-content: center;
+    padding-bottom: 0.25rem;
+  }
+
+  .dki-nav > ul:not(.dki-nav-menu) > li {
+    width: auto;
+  }
+
+  .dki-nav > ul:not(.dki-nav-menu) a,
+  .dki-nav > ul:not(.dki-nav-menu) div.dki-nav-clickbox {
+    width: auto;
+    font-size: 0.95rem;
+  }
+
+  .dki-nav > ul:not(.dki-nav-menu) ul {
+    position: absolute;
+    margin: 0;
+    padding: 0.4rem;
+    background: #25272c;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    min-width: 12rem;
+  }
+}
