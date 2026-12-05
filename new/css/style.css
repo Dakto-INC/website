@@ -635,6 +635,56 @@ main [id],
   border-radius: 8px;
 }
 
+/* Label / value pairs, e.g. the hardware list on /info/other-info. */
+.spec-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 1em;
+}
+
+.spec-list dt {
+  font-weight: 600;
+}
+
+.spec-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 37.5em) {
+  .spec-list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .spec-list dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* Plugin list on /info/other-info. */
+#infobox ul.plugin-list,
+.infobox ul.plugin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plugin-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--muted-color);
+}
+
+.plugin-list li:last-child {
+  border-bottom: none;
+}
+
+.plugin-list strong {
+  color: var(--fg-color);
+}
+
 .contactbox {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
