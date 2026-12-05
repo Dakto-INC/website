@@ -1,35 +1,60 @@
 <!DOCTYPE html>
-<meta charset="UTF-8" />
- <noscript>
-	  <h1 class="nojswarn"> Ths site will break without js !!!</h1>
-	</noscript>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e1e1e">
+<meta name="color-scheme" content="light dark">
+<script>
+/* Runs before first paint: pick the saved theme (or the OS preference) and put
+   it on <html>, so there is no flash of the wrong theme. light.js takes over
+   once the page has loaded. */
+(function () {
+  var theme = null;
+  try { theme = localStorage.getItem('lightdark'); } catch (e) {}
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  var root = document.documentElement;
+  root.classList.add(theme + '-mode');
+  root.style.colorScheme = theme;
+})();
+</script>
+<link rel="icon" href="/dki-1.ico" type="image/x-icon">
+<link rel="stylesheet" href="/new/css/glide.core.css">
+<link rel="stylesheet" href="/new/css/glide.theme.css">
+<link rel="stylesheet" href="/new/css/style.css">
+<noscript>
+  <h1 class="nojswarn">This site needs JavaScript turned on to work properly.</h1>
+</noscript>
 
-<nav class="dki-nav">
-  <a href="/">
+<nav class="dki-nav" aria-label="Main">
+  <a href="/" class="dki-nav-brand" aria-label="Dakto INC home">
     <img src="/img/dki-1.png" alt="Dakto INC Logo" class="dki-nav-logo">
   </a>
-   <ul>
+
+  <button class="dki-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dki-nav-menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="dki-nav-menu" id="dki-nav-menu">
     <li><a href="/">Home</a></li>
     <li><a href="https://wiki.daktoinc.co.uk">Wiki</a></li>
+
     <li class="has-dropdown">
-	    <div class="dki-nav-clickbox">
-    	<a href="#">Map</a>
-	      <!--svg that shamelessly stolen from google site-->
-	      <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" jsname="HIH2V" focusable="false"><g transform="translate(9.7,12) rotate(45)"><path class="K4B8Y" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g><g transform="translate(14.3,12) rotate(-45)"><path class="MrYMx" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g></svg>
-	      <!--svg that shamelessly stolen from google site-->
-	    </div>
-     <ul>
-       <li><a href="https://minecraft.daktoinc.co.uk">Dynmap</a></li>
-       <li><a href="https://overviewer.daktoinc.co.uk">Overviewer</a></li>
-     </ul>
+      <button class="dki-nav-clickbox" type="button" aria-expanded="false">
+        Map
+        <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul>
+        <li><a href="https://minecraft.daktoinc.co.uk">Dynmap</a></li>
+        <li><a href="https://overviewer.daktoinc.co.uk">Overviewer</a></li>
+      </ul>
     </li>
+
     <li class="has-dropdown">
-	    <div class="dki-nav-clickbox">
-      <a href="#">Vote for us</a>
-	      <!--svg that shamelessly stolen from google site-->
-	      <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" jsname="HIH2V" focusable="false"><g transform="translate(9.7,12) rotate(45)"><path class="K4B8Y" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g><g transform="translate(14.3,12) rotate(-45)"><path class="MrYMx" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g></svg>
-	      <!--svg that shamelessly stolen from google site-->
-	    </div>
+      <button class="dki-nav-clickbox" type="button" aria-expanded="false">
+        Vote for us
+        <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <ul>
         <li><a href="https://mcservertime.com/server-dakto-inc.2552">MCServerTime</a></li>
         <li><a href="https://minecraft-server-list.com/server/508912/">Minecraft Server List</a></li>
@@ -37,74 +62,71 @@
         <li><a href="https://www.planetminecraft.com/server/dakto-inc/">Planet Minecraft</a></li>
       </ul>
     </li>
+
     <li class="has-dropdown">
-	    <div class="dki-nav-clickbox">
-      <a href="#">Appeals</a>
-	      <!--svg that shamelessly stolen from google site-->
-	      <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" jsname="HIH2V" focusable="false"><g transform="translate(9.7,12) rotate(45)"><path class="K4B8Y" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g><g transform="translate(14.3,12) rotate(-45)"><path class="MrYMx" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g></svg>
-	      <!--svg that shamelessly stolen from google site-->
-	    </div>
+      <button class="dki-nav-clickbox" type="button" aria-expanded="false">
+        Appeals
+        <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <ul>
         <li><a href="/appeals/in-game">In-Game Appeal</a></li>
         <li><a href="/appeals/discord">Discord Appeal</a></li>
-	<li><a href="https://bans.daktoinc.co.uk">Bans Tracker</a></li>
+        <li><a href="https://bans.daktoinc.co.uk">Bans Tracker</a></li>
       </ul>
     </li>
+
     <li class="has-dropdown">
-	    <div class="dki-nav-clickbox">
-    <a href="#">Novylen</a>
-    	      <!--svg that shamelessly stolen from google site-->
-	      <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" jsname="HIH2V" focusable="false"><g transform="translate(9.7,12) rotate(45)"><path class="K4B8Y" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g><g transform="translate(14.3,12) rotate(-45)"><path class="MrYMx" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g></svg>
-	      <!--svg that shamelessly stolen from google site-->
-	    </div>
+      <button class="dki-nav-clickbox" type="button" aria-expanded="false">
+        Novylen
+        <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <ul>
-	<li><a href="https://novy.daktoinc.co.uk">Novymap Project</a></li>
-	<li><a href="https://novystats.daktoinc.co.uk">Novystats Archive</a></li>
-	<li><a href="https://novydiscord.daktoinc.co.uk">Novydiscord Chat Archive</a></li>
-	<li><a href="https://novyvoid.daktoinc.co.uk">Novyvoid Leaderboard</a></li>
+        <li><a href="https://novy.daktoinc.co.uk">Novymap Project</a></li>
+        <li><a href="https://novystats.daktoinc.co.uk">Novystats Archive</a></li>
+        <li><a href="https://novydiscord.daktoinc.co.uk">Novydiscord Chat Archive</a></li>
+        <li><a href="https://novyvoid.daktoinc.co.uk">Novyvoid Leaderboard</a></li>
       </ul>
     </li>
+
     <li class="has-dropdown">
-	    <div class="dki-nav-clickbox">
-      <a href="#">Other</a>
-	      <!--svg that shamelessly stolen from google site-->
-	      <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" jsname="HIH2V" focusable="false"><g transform="translate(9.7,12) rotate(45)"><path class="K4B8Y" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g><g transform="translate(14.3,12) rotate(-45)"><path class="MrYMx" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g></svg>
-	      <!--svg that shamelessly stolen from google site-->
-	    </div>
+      <button class="dki-nav-clickbox" type="button" aria-expanded="false">
+        Other
+        <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <ul>
         <li><a href="https://old.daktoinc.co.uk">Old Site</a></li>
         <li><a href="https://games.daktoinc.co.uk">Games</a></li>
-	<li><a href="https://daktoinc.co.uk/eagler">Eagler</a></li>
-	<li><a href="https://git.daktoinc.co.uk">Git</a></li>
-	<li><a href="https://pic.daktoinc.co.uk">Picture Library</a></li>
-	<li><a href="https://pma.daktoinc.co.uk">phpMyAdmin</a></li>
-	<li><a href="https://pp.daktoinc.co.uk">Pterodactyl</a></li>
-	<li><a href="https://multicraft.daktoinc.co.uk">Multicraft</a></li>
-	<li><a href="https://files.daktoinc.co.uk">Network Drive</a></li>
-	<li><a href="https://daktoo.duckdns.org">Site Block Bypass</a></li>
+        <li><a href="https://daktoinc.co.uk/eagler">Eagler</a></li>
+        <li><a href="https://git.daktoinc.co.uk">Git</a></li>
+        <li><a href="https://pic.daktoinc.co.uk">Picture Library</a></li>
+        <li><a href="https://pma.daktoinc.co.uk">phpMyAdmin</a></li>
+        <li><a href="https://pp.daktoinc.co.uk">Pterodactyl</a></li>
+        <li><a href="https://multicraft.daktoinc.co.uk">Multicraft</a></li>
+        <li><a href="https://files.daktoinc.co.uk">Network Drive</a></li>
+        <li><a href="https://daktoo.duckdns.org">Site Block Bypass</a></li>
       </ul>
     </li>
+
     <li><a href="/apply">Apply</a></li>
+
     <li class="has-dropdown">
-        <div class="dki-nav-clickbox">
-    <a href="#">Contact</a>
-        <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" jsname="HIH2V" focusable="false"><g transform="translate(9.7,12) rotate(45)"><path class="K4B8Y" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g><g transform="translate(14.3,12) rotate(-45)"><path class="MrYMx" d="M-4.2 0 L4.2 0" stroke-width="2"></path></g></svg>
-    </div>
-        <ul>
-            <li><a href="https://daktoinc.co.uk/discord">Discord</a></li>
-	    <li><a href="https://daktoinc.co.uk/fluxer">Fluxer</a></li>
-            <li><a href="https://daktoinc.co.uk/matrix">Matrix</a></li>
-            <li><a href="https://daktoinc.co.uk/reddit">Reddit</a></li>
-	    <!-- <li><a href="https://mastodon.daktoinc.co.uk">Mastodon</a></li>-->
-            <li><a href="https://daktoinc.co.uk/contact">Quick Contact</a></li>
-        </ul>
-  <li><div id="theme-toggle" class="dki-nav-clickbox-lightdark"> </div></li>
+      <button class="dki-nav-clickbox" type="button" aria-expanded="false">
+        Contact
+        <svg class="dki-nav-arrow" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul>
+        <li><a href="https://daktoinc.co.uk/discord">Discord</a></li>
+	<li><a href="https://daktoinc.co.uk/fluxer">Fluxer</a></li>
+        <li><a href="https://daktoinc.co.uk/matrix">Matrix</a></li>
+        <li><a href="https://daktoinc.co.uk/reddit">Reddit</a></li>
+        <!--<li><a href="https://mastodon.daktoinc.co.uk">Mastodon</a></li>-->
+        <li><a href="https://daktoinc.co.uk/contact">Quick Contact</a></li>
+      </ul>
+    </li>
+
+    <li><button id="theme-toggle" class="dki-nav-clickbox-lightdark" type="button" aria-label="Switch light/dark mode"></button></li>
   </ul>
 </nav>
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" href="dki-1.ico" type="image/x-icon">
-<link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/glide.theme.css">
-<link rel="stylesheet" href="/css/glide.core.css">
-<script src="/js/light.js"></script>
-<script src="/js/nav.js"></script>
+
+<script src="/new/js/light.js"></script>
+<script src="/new/js/nav.js"></script>
